@@ -1,0 +1,15 @@
+name: Nachsehen
+
+# Kleine Abfragen im Netz, die sich von der Arbeitsumgebung aus nicht stellen lassen.
+on:
+  workflow_dispatch:
+
+jobs:
+  nachsehen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fassungen des Routenprogramms für Android
+        run: |
+          curl -fsSL https://repo1.maven.org/maven2/io/github/rallista/valhalla-mobile/maven-metadata.xml | grep -E "<version>|<latest>|<release>" | tail -8
+          for v in 3.6.3 3.9.2 latest; do docker manifest inspect ghcr.io/valhalla/valhalla:$v > /dev/null 2>&1 && echo "bild $v da" || echo "bild $v fehlt"; done
