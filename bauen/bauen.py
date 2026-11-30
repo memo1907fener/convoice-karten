@@ -41,7 +41,9 @@ def auszug(land):
     teile = []
     for nummer, name in enumerate(land["auszug"]):
         ziel = os.path.join(ARBEIT, "teil%d.osm.pbf" % nummer)
-        lauf("curl", "-fsSL", "--retry", "3", "-o", ziel, "https://download.geofabrik.de/%s-latest.osm.pbf" % name)
+        # Der Server nimmt nicht jede Verbindung sofort an: mehrmals versuchen, mit Pause dazwischen.
+        lauf("curl", "-fsSL", "--retry", "10", "--retry-all-errors", "--retry-delay", "20", "--connect-timeout", "30",
+             "-o", ziel, "https://download.geofabrik.de/%s-latest.osm.pbf" % name)
         teile.append(ziel)
     ganz = os.path.join(ARBEIT, "land.osm.pbf")
     if len(teile) == 1:
