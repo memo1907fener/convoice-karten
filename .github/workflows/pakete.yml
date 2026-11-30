@@ -1,0 +1,35 @@
+name: Pakete bauen
+
+# Läuft nur von Hand: Ein Paket zu bauen dauert je nach Land zwischen einer Viertelstunde und mehreren Stunden.
+on:
+  workflow_dispatch:
+    inputs:
+      land:
+        description: "Kürzel des Landes aus bauen/laender.json, zum Beispiel at"
+        required: true
+        default: "at"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pakete
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge einrichten
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+
+      - name: Paket bauen und ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAND: ${{ inputs.land }}
+        run: python3 bauen/bauen.py "$LAND"

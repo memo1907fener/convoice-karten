@@ -1,0 +1,9 @@
+{
+  "at": {"name": "Österreich", "auszug": ["europe/austria"], "rahmen": [46.35, 9.5, 49.05, 17.2]},
+  "si": {"name": "Slowenien", "auszug": ["europe/slovenia"], "rahmen": [45.4, 13.3, 46.9, 16.65]},
+  "ch": {"name": "Schweiz", "auszug": ["europe/switzerland", "europe/liechtenstein"], "rahmen": [45.8, 5.9, 47.85, 10.5]},
+  "hr": {"name": "Kroatien", "auszug": ["europe/croatia"], "rahmen": [42.3, 13.4, 46.6, 19.5]},
+  "hu": {"name": "Ungarn", "auszug": ["europe/hungary"], "rahmen": [45.7, 16.05, 48.6, 22.95]},
+  "cz": {"name": "Tschechien", "auszug": ["europe/czech-republic"], "rahmen": [48.5, 12.05, 51.1, 18.9]},
+  "sk": {"name": "Slowakei", "auszug": ["europe/slovakia"], "rahmen": [47.7, 16.8, 49.65, 22.6]}
+}
