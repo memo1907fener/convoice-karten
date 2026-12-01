@@ -1,0 +1,39 @@
+name: Straßennetz für den Routendienst bauen
+
+# Läuft nur von Hand. Baut mehrere Länder in einem Stück für den eigenen Routendienst und legt das
+# Ergebnis in Teilen im Release "server" ab. Dauert je nach Ländern mehrere Stunden.
+on:
+  workflow_dispatch:
+    inputs:
+      laender:
+        description: "Länder wie bei download.geofabrik.de unter europe/, mit Leerzeichen getrennt"
+        required: true
+        default: "austria germany switzerland liechtenstein"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: server
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      # Das Straßennetz von Deutschland braucht beim Bauen viel Platz: Werkzeuge, die hier niemand nutzt, weichen.
+      - name: Platz schaffen
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/lib/android /usr/local/share/boost
+          sudo docker image prune -af >/dev/null 2>&1 || true
+          df -h /
+          free -g
+
+      - name: Straßennetz bauen und ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAENDER: ${{ inputs.laender }}
+        run: python3 bauen/server.py $LAENDER
